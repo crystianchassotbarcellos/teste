@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, Building2, CalendarDays,
-  ChartNoAxesCombined, ChevronDown, CircleHelp, ClipboardList, Contact,
+  BarChart3, ChevronDown, CircleHelp, ClipboardList, Contact,
   Filter, Home, LayoutDashboard, LifeBuoy, Menu, MessageCircle, Plus,
   Search, Settings, SlidersHorizontal, Sparkles, Target, Users, X,
 } from "lucide-react";
@@ -65,7 +65,7 @@ export default function Dashboard() {
       <div className="workspace"><div className="workspace-avatar">IM</div><div><b>Imobiliária Modelo</b><small>Plano profissional</small></div><ChevronDown size={15}/></div>
       <div className="nav-label">MENU PRINCIPAL</div>
       <nav>
-        {[["Visão geral", LayoutDashboard], ["Leads", Contact], ["Funil comercial", ChartNoAxesCombined], ["Imóveis", Building2], ["Agenda", CalendarDays], ["Marketing", Target], ["Equipe", Users], ["Relatórios", Activity]].map(([label, Icon]: any) =>
+        {[["Visão geral", LayoutDashboard], ["Leads", Contact], ["Funil comercial", BarChart3], ["Imóveis", Building2], ["Agenda", CalendarDays], ["Marketing", Target], ["Equipe", Users], ["Relatórios", Activity]].map(([label, Icon]: any) =>
           <button key={label} className={"nav-item " + (activeNav === label ? "active" : "")} onClick={() => { setActiveNav(label); setMenuOpen(false); }}><Icon size={18}/><span>{label}</span>{label === "Leads" && <em>{leads.length}</em>}</button>
         )}
       </nav>
@@ -77,7 +77,7 @@ export default function Dashboard() {
       <div className="content">
         <div className="welcome-row"><div><div className="eyebrow"><Sparkles size={13}/> PAINEL DE INTELIGÊNCIA COMERCIAL</div><h1>Visão geral</h1><p>Acompanhe o desempenho da sua operação imobiliária.</p></div><div className="welcome-actions"><button className="secondary-button"><CalendarDays size={16}/> Últimos 30 dias <ChevronDown size={14}/></button><button className="primary-button" onClick={() => setShowModal(true)}><Plus size={17}/> Novo lead</button></div></div>
 
-        <div className="metrics-grid"><Metric label="Leads recebidos" value="248" change="+18,6%" icon={Users} tone="#8c7cf6"/><Metric label="Em atendimento" value="86" change="+12,3%" icon={MessageCircle} tone="#54a9e8"/><Metric label="Visitas agendadas" value="32" change="+8,2%" icon={CalendarDays} tone="#d49a55"/><Metric label="Negócios fechados" value="14" change="+16,7%" icon={ChartNoAxesCombined} tone="#50b58d"/></div>
+        <div className="metrics-grid"><Metric label="Leads recebidos" value="248" change="+18,6%" icon={Users} tone="#8c7cf6"/><Metric label="Em atendimento" value="86" change="+12,3%" icon={MessageCircle} tone="#54a9e8"/><Metric label="Visitas agendadas" value="32" change="+8,2%" icon={CalendarDays} tone="#d49a55"/><Metric label="Negócios fechados" value="14" change="+16,7%" icon={BarChart3} tone="#50b58d"/></div>
 
         <div className="section-grid">
           <section className="card chart-card"><div className="card-heading"><div><h2>Visão de aquisição</h2><p>Distribuição de leads por canal de origem</p></div><button className="more-button"><SlidersHorizontal size={16}/></button></div><div className="source-layout"><div className="donut-wrap"><div className="donut"><div className="donut-center"><strong>248</strong><span>LEADS</span></div></div></div><div className="source-list">{sourceData.map(s => <div className="source-row" key={s.name}><span className="source-dot" style={{background:s.color}}/><span>{s.name}</span><b>{s.value}%</b></div>)}</div></div><div className="chart-foot"><span><i/> Dados demonstrativos</span><span>Origem do lead, não canal de atendimento</span></div></section>
